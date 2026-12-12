@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>Срок тонировки — таймер 12.5.1</title>
+<style>
+:root{
+  color-scheme:dark;--bg:#0d0e0c;--panel:#151713;--line:#292d24;
+  --muted:#92968a;--text:#f2f3ed;--accent:#d8ff62;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;padding:48px 28px;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 0%,#1b2013 0%,var(--bg) 48%);
+  color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+main{width:min(100%,1120px)}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.brand{font-size:13px;font-weight:850;letter-spacing:.17em}
+.status{color:var(--accent);font-size:10px;letter-spacing:.14em}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(390px,.95fr);gap:clamp(36px,6vw,88px);align-items:center;padding:clamp(44px,7vh,82px) 0 30px}
+.hero{min-width:0}
+.article{margin:0;color:var(--accent);font-size:clamp(100px,14vw,190px);line-height:.82;letter-spacing:-.095em;font-weight:900;font-variant-numeric:tabular-nums}
+.article-caption{margin:24px 0 56px;color:var(--muted);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+h1{margin:14px 0 0;font-size:clamp(36px,4.5vw,60px);line-height:.98;letter-spacing:-.065em;font-weight:680}
+.timer-area{min-width:0}
+.timer-heading{margin:0 0 16px;color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.unit{min-width:0;background:linear-gradient(155deg,#1a1d17,#131510);border:1px solid var(--line);border-radius:16px;padding:24px 10px 20px;text-align:center}
+.number{display:block;font-size:clamp(32px,4vw,54px);font-weight:680;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.unit-label{display:block;margin-top:9px;color:var(--muted);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.form{padding:25px;border:1px solid var(--line);border-radius:18px;background:rgba(21,23,19,.88);box-shadow:0 22px 70px #0003}
+.form-title{margin:0 0 17px;font-size:15px;font-weight:650}
+label{display:block;margin-bottom:10px;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.input-row{display:flex;gap:10px}
+input,button{height:52px;border-radius:10px;font:inherit}
+input{min-width:0;flex:1;padding:0 14px;border:1px solid #383d31;background:#0e100c;color:var(--text)}
+button{padding:0 20px;border:0;background:var(--accent);color:#111;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(.94);transform:translateY(-1px)}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.detail{padding-top:14px;border-top:1px solid var(--line)}
+.detail strong{display:block;margin-top:8px;font-size:14px;font-weight:650}
+.message{min-height:18px;margin-top:17px;color:var(--accent);font-size:12px}
+.note{margin:12px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+footer{display:flex;justify-content:space-between;gap:18px;padding-top:18px;border-top:1px solid var(--line);color:#686d60;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+@media(min-width:1450px){main{width:min(100%,1220px)}}
+@media(max-width:850px){
+  body{padding:32px 22px}
+  .layout{grid-template-columns:1fr;gap:36px;padding:42px 0 26px}
+  .article{font-size:clamp(104px,20vw,160px)}
+  .article-caption{margin:18px 0 34px}
+  h1{font-size:clamp(36px,7vw,52px)}
+  .timer-area{display:grid;grid-template-columns:1fr;gap:14px}
+  .timer-heading{margin:0}
+}
+@media(max-width:520px){
+  body{display:block;min-height:100vh;padding:22px 16px 26px;background:radial-gradient(ellipse at 50% 0%,#1a2012 0%,var(--bg) 45%)}
+  main{width:100%;max-width:440px;margin:0 auto}
+  header{padding-bottom:17px}
+  .brand{font-size:11px;letter-spacing:.14em}
+  .status{font-size:9px}
+  .layout{gap:29px;padding:35px 0 22px}
+  .article{font-size:clamp(88px,25vw,124px)}
+  .article-caption{margin:16px 0 29px;font-size:9px;letter-spacing:.13em}
+  h1{margin-top:10px;font-size:clamp(34px,10vw,43px)}
+  .eyebrow{font-size:9px;letter-spacing:.13em}
+  .timer-area{gap:12px}
+  .timer{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .unit{padding:16px 3px 13px;border-radius:11px}
+  .number{font-size:clamp(25px,8vw,34px)}
+  .unit-label{margin-top:6px;font-size:8px;letter-spacing:.08em}
+  .form{padding:18px 16px;border-radius:14px}
+  .form-title{font-size:14px}
+  .input-row{flex-direction:column;gap:9px}
+  input,button{width:100%;height:49px}
+  button{font-size:12px}
+  .details{gap:10px;margin-top:18px}
+  .detail strong{font-size:12px;line-height:1.35}
+  .message{font-size:11px}
+  .note{font-size:9px}
+  footer{font-size:8px;line-height:1.5;letter-spacing:.09em}
+}
+@media(max-width:350px){
+  body{padding-inline:12px}
+  .timer{gap:4px}
+  .unit{padding-inline:1px}
+  .number{font-size:24px}
+  .unit-label{font-size:7px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">СРОК ТОНИРОВКИ</div><div class="status">● ОТСЧЁТ ИДЁТ</div></header>
+<div class="layout">
+  <section class="hero">
+    <div class="article" aria-label="12.5.1">12.5.1</div>
+    <p class="article-caption">Те самые цифры КоАП</p>
+    <div class="eyebrow">До окончания требования</div>
+    <h1>Свобода<br>ближе, чем кажется.</h1>
+  </section>
+  <section class="timer-area">
+    <p class="timer-heading">Оставшееся время</p>
+    <div class="timer" aria-label="Оставшееся время">
+      <div class="unit"><span class="number" id="days">—</span><span class="unit-label">Дней</span></div>
+      <div class="unit"><span class="number" id="hours">—</span><span class="unit-label">Часов</span></div>
+      <div class="unit"><span class="number" id="minutes">—</span><span class="unit-label">Минут</span></div>
+      <div class="unit"><span class="number" id="seconds">—</span><span class="unit-label">Секунд</span></div>
+    </div>
+    <section class="form">
+      <h2 class="form-title">Рассчитать свой срок</h2>
+      <label for="startDate">Дата начала требования</label>
+      <div class="input-row"><input id="startDate" type="date" aria-label="Дата начала требования"><button id="calculate" type="button">Запустить отсчёт</button></div>
+      <div class="details">
+        <div class="detail"><span class="eyebrow">Дата начала</span><strong id="startOutput">Не указана</strong></div>
+        <div class="detail"><span class="eyebrow">Расчётное окончание</span><strong id="endOutput">—</strong></div>
+      </div>
+      <div class="message" id="message" aria-live="polite">Укажите дату начала, чтобы запустить таймер.</div>
+      <p class="note">Расчёт выполнен по правилу трёх календарных месяцев от введённой даты. Таймер носит информационный характер и не определяет юридическую дату окончания требования.</p>
+    </section>
+  </section>
+</div>
+<footer><span>Считаем дни до свободы от тонировки</span><span>12.5.1</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let targetDate=null,interval=null;
+function parseDate(value){if(!value)return null;const [y,m,d]=value.split("-").map(Number);return new Date(y,m-1,d,0,0,0,0)}
+function addThreeMonths(date){const y=date.getFullYear(),m=date.getMonth()+3,d=date.getDate();return new Date(y,m,Math.min(d,new Date(y,m+1,0).getDate()),0,0,0,0)}
+function formatDate(date){return new Intl.DateTimeFormat("ru-RU",{day:"2-digit",month:"long",year:"numeric"}).format(date)}
+function updateTimer(){
+ if(!targetDate)return;
+ const diff=targetDate.getTime()-Date.now();
+ if(diff<=0){["days","hours","minutes","seconds"].forEach(id=>$(id).textContent="00");$("message").textContent="Расчётный срок завершился.";return}
+ const s=Math.floor(diff/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
+ $("days").textContent=String(d);$("hours").textContent=String(h).padStart(2,"0");$("minutes").textContent=String(m).padStart(2,"0");$("seconds").textContent=String(sec).padStart(2,"0");$("message").textContent="Отсчёт идёт. Осталось совсем немного."
+}
+function calculate(){
+ const start=parseDate($("startDate").value);
+ if(!start||Number.isNaN(start.getTime())){$("message").textContent="Сначала выберите дату начала требования.";return}
+ targetDate=addThreeMonths(start);$("startOutput").textContent=formatDate(start);$("endOutput").textContent=formatDate(targetDate);
+ if(interval)clearInterval(interval);updateTimer();interval=setInterval(updateTimer,1000)
+}
+$("calculate").addEventListener("click",calculate);
+$("startDate").addEventListener("keydown",e=>{if(e.key==="Enter")calculate()});
+</script>
+</body></html>
